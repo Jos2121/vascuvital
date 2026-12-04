@@ -1,10 +1,8 @@
 # Evita enviar contexto innecesario al daemon de Docker
+# IMPORTANTE: no excluir nginx.conf ni index.html ni script.js (los copia el Dockerfile)
 .git/
 .gitignore
 node_modules/
 *.log
-*.md
-Dockerfile
 docker-compose.yml
 .dockerignore
-nginx.conf
