@@ -73,14 +73,20 @@
     /* Duplicar contenido para loop seamless */
     track.innerHTML = track.innerHTML + track.innerHTML;
 
-    /* Calcular duracion segun dispositivo.
-       En movil se ve 1 slide a la vez => necesita ser rapido (no lento).
-       Usamos duraciones fijas por dispositivo, simples y predecibles. */
+    /* Calcular duracion segun dispositivo y contenido REAL del track.
+       El track esta dentro de overflow-hidden, asi que getBoundingClientRect
+       solo muestra el ancho visible. Usamos scrollWidth que si incluye todo
+       el contenido duplicado. La animacion recorre -50% (la mitad duplicada). */
     function calcDuration() {
       var viewport = window.innerWidth;
-      if (viewport < 640) return 18;   /* movil: 18s (rapido, energetico) */
-      if (viewport < 1024) return 30;  /* tablet: 30s */
-      return 45;                        /* desktop: 45s (calmo) */
+      var halfContent = track.scrollWidth / 2; /* lo que recorre la animacion -50% */
+      /* Velocidad en px/segundo segun dispositivo:
+         - Movil: rapido (120 px/s) para que se note
+         - Tablet: medio (100 px/s)
+         - Desktop: calmo (90 px/s) */
+      var pxPerSec = viewport < 640 ? 120 : (viewport < 1024 ? 100 : 90);
+      var dur = Math.round(halfContent / pxPerSec);
+      return Math.max(10, Math.min(dur, 40)); /* entre 10s y 40s */
     }
     var duration = calcDuration();
     track.style.animation = "vasMarquee " + duration + "s linear infinite";
