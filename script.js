@@ -59,7 +59,7 @@
   /* ========================================================
      3. Carruseles: auto-scroll + navegacion manual
      ======================================================== */
-  function setupCarousel(containerSelector, trackSelector, duration) {
+  function setupCarousel(containerSelector, trackSelector, baseDuration) {
     var container = document.querySelector(containerSelector);
     if (!container) return;
     var track = container.querySelector(trackSelector);
@@ -72,6 +72,27 @@
 
     /* Duplicar contenido para loop seamless */
     track.innerHTML = track.innerHTML + track.innerHTML;
+
+    /* Calcular duracion adaptativa: velocidad basada en el ancho visible
+       En movil los slides se ven mas grandes, necesitamos que se mueva
+       mas rapido para que se note el movimiento (no lento/arrastrado). */
+    function calcDuration() {
+      var visibleWidth = container.getBoundingClientRect().width;
+      var viewport = window.innerWidth;
+      /* Tiempo que tarda en cruzar un slide completo:
+         - Movil (<640px): 3s por slide (rapido, llamativo)
+         - Tablet (<1024px): 4s por slide
+         - Desktop: 5s por slide (tranquilo) */
+      var secPerSlide = viewport < 640 ? 3 : (viewport < 1024 ? 4 : 5);
+      var slideWidth = track.children[0] ? track.children[0].getBoundingClientRect().width : visibleWidth;
+      /* Total de slides originales (sin duplicar) */
+      var totalSlides = track.children.length / 2;
+      /* Duracion = tiempo por slide * total slides originales */
+      var dur = Math.round(secPerSlide * totalSlides);
+      /* Topes: minimo 10s, maximo 50s */
+      return Math.max(10, Math.min(dur, 50));
+    }
+    var duration = calcDuration();
     track.style.animation = "vasMarquee " + duration + "s linear infinite";
     track.style.willChange = "transform";
 
@@ -122,13 +143,25 @@
       track._vasResumeTimer = setTimeout(function () {
         track.style.transition = "";
         track.style.transform = "";
-        track.style.animation = "vasMarquee " + duration + "s linear infinite";
+        track.style.animation = "vasMarquee " + calcDuration() + "s linear infinite";
         track.style.animationPlayState = "running";
       }, 2500);
     }
 
     prevBtn.addEventListener("click", function (e) { e.preventDefault(); manualMove(-1); });
     nextBtn.addEventListener("click", function (e) { e.preventDefault(); manualMove(1); });
+
+    /* Recalcular duracion al cambiar tamano de ventana (rotar movil, etc.) */
+    var resizeTimer;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        duration = calcDuration();
+        if (track.style.animationPlayState !== "paused") {
+          track.style.animation = "vasMarquee " + duration + "s linear infinite";
+        }
+      }, 250);
+    });
   }
 
   function getCurrentTranslateX(el) {
