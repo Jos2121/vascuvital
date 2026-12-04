@@ -1,0 +1,10 @@
+# Evita enviar contexto innecesario al daemon de Docker
+.git/
+.gitignore
+node_modules/
+*.log
+*.md
+Dockerfile
+docker-compose.yml
+.dockerignore
+nginx.conf
