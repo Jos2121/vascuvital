@@ -1,6 +1,7 @@
 # Dockerfile — Vascuvital
 # Imagen ligera: nginx alpine + estáticos pre-comprimidos con gzip.
 # Resultado: imagen ~25 MB, transferencia del bundle JS ~135 KB (vs 528 KB sin comprimir).
+# Forzar rebuild limpio: cache invalidado con este cambio.
 
 FROM nginx:1.27-alpine
 
