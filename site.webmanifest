@@ -1,0 +1,23 @@
+{
+  "name": "Vascuvital",
+  "short_name": "Vascuvital",
+  "description": "Especialistas en Cirugía Vascular, Várices y Pie Diabético en Lima",
+  "lang": "es-PE",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#B91D1D",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "256x256",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "/logo-light.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <url>
+    <loc>https://vascuvitalsalud.com/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://vascuvitalsalud.com/hero-bg.jpg</image:loc>
+      <image:title>Vascuvital - Especialistas en cirugía vascular en Lima</image:title>
+      <image:caption>Clínica vascular Vascuvital en Lima, Perú</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://vascuvitalsalud.com/especialidad-varices.jpg</image:loc>
+      <image:title>Tratamiento de várices en Vascuvital</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vascuvitalsalud.com/especialidad-arterial.jpg</image:loc>
+      <image:title>Tratamiento de problemas arteriales en Vascuvital</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vascuvitalsalud.com/especialidad-pie-diabetico.jpg</image:loc>
+      <image:title>Tratamiento de pie diabético en Vascuvital</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vascuvitalsalud.com/especialista-1.jpg</image:loc>
+      <image:title>Dr. Carlos Quispe Vizcarra - Cirujano cardiovascular Vascuvital</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vascuvitalsalud.com/especialista-2.jpg</image:loc>
+      <image:title>Dra. Cindy Vázquez Marzano - Cirujana vascular Vascuvital</image:title>
+    </image:image>
+  </url>
+
+</urlset>
