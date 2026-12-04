@@ -16,10 +16,19 @@
     "@keyframes vasPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}",
     "@keyframes vasShimmer{from{transform:translateX(-150%) skewX(-12deg)}to{transform:translateX(150%) skewX(-12deg)}}",
     "@keyframes vasReveal{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}",
+    /* Glow pulsante alrededor del boton CTA (anillo que se expande y desvanece) */
+    "@keyframes vasGlow{0%,100%{box-shadow:0 0 0 0 rgba(22,163,74,.6),0 20px 50px rgba(22,163,74,.3)}50%{box-shadow:0 0 0 20px rgba(22,163,74,0),0 20px 50px rgba(22,163,74,.3)}}",
+    /* Pulse mas pronunciado (scale 1 -> 1.08 -> 1) */
+    "@keyframes vasPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}",
+    /* Animacion combinada del CTA: scale + glow en una sola (evita conflicto de shorthand) */
+    "@keyframes vasCtaPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(22,163,74,.6),0 20px 50px rgba(22,163,74,.3)}50%{transform:scale(1.08);box-shadow:0 0 0 20px rgba(22,163,74,0),0 20px 50px rgba(22,163,74,.3)}}",
     ".vas-marquee{animation:vasMarquee 65s linear infinite;width:max-content;will-change:transform}",
     ".vas-marquee:hover{animation-play-state:paused}",
     ".vas-marquee-clip{overflow:hidden!important;overflow:clip!important;contain:paint}",
-    ".vas-pulse{animation:vasPulse 2s ease-in-out infinite}",
+    ".vas-pulse{animation:vasPulse 1.8s ease-in-out infinite}",
+    ".vas-glow{animation:vasGlow 1.8s ease-in-out infinite}",
+    /* CTA: animacion combinada scale + glow (un solo animation shorthand) */
+    ".vas-cta-pulse{animation:vasCtaPulse 1.8s ease-in-out infinite}",
     ".vas-shimmer{animation:vasShimmer 3s linear infinite;animation-delay:1s}",
     ".vas-reveal{opacity:0;transform:scale(.9)}",
     ".vas-reveal.vas-in{animation:vasReveal .5s ease forwards}",
@@ -32,7 +41,7 @@
     /* Menu movil */
     ".vas-mobile-menu{display:none}",
     ".vas-mobile-menu.vas-open{display:flex}",
-    "@media (prefers-reduced-motion:reduce){.vas-marquee{animation-duration:120s}.vas-reveal{opacity:1;transform:none}.vas-reveal.vas-in{animation:none}.vas-pulse,.vas-shimmer{animation:none}}"
+    "@media (prefers-reduced-motion:reduce){.vas-marquee{animation-duration:120s}.vas-reveal{opacity:1;transform:none}.vas-reveal.vas-in{animation:none}.vas-pulse,.vas-shimmer{animation:none}.vas-cta-pulse{animation:vasGlow 3s ease-in-out infinite}}"
   ].join("");
   document.head.appendChild(style);
 
@@ -247,7 +256,8 @@
 
   var ctaBtn = document.querySelector('#contacto a[class*="green-600"]');
   if (ctaBtn) {
-    ctaBtn.classList.add("vas-pulse");
+    /* Animacion combinada: scale pulse + glow ring en una sola keyframe */
+    ctaBtn.classList.add("vas-cta-pulse");
     var shimmer = ctaBtn.querySelector('[class*="via-white\\/30"]');
     if (shimmer) shimmer.classList.add("vas-shimmer");
   }
