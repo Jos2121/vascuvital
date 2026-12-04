@@ -10,7 +10,8 @@ RUN rm -f /etc/nginx/conf.d/default.conf
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 # Copia los estáticos al document root
-COPY index.html robots.txt sitemap.xml site.webmanifest google941a3e83fd5948f8.html favicon.ico /usr/share/nginx/html/
+COPY index.html robots.txt sitemap.xml site.webmanifest llms.txt google941a3e83fd5948f8.html favicon.ico /usr/share/nginx/html/
+COPY .well-known/ /usr/share/nginx/html/.well-known/
 COPY script.js /usr/share/nginx/html/
 COPY assets/ /usr/share/nginx/html/assets/
 COPY arterial.jpg carousel-1.jpg carousel-2.jpg carousel-3.jpg carousel-4.jpg carousel-5.jpg carousel-6.jpg carousel-7.jpg carousel-8.jpg especialidad-arterial.jpg especialidad-pie-diabetico.jpg especialidad-varices.jpg especialista-1.jpg especialista-2.jpg hero-bg.jpg pie-diabetico.jpg varices.jpg /usr/share/nginx/html/

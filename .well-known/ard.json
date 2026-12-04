@@ -1,0 +1,26 @@
+{
+  "entries": [
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:vascuvitalsalud.com:clinic:website",
+      "displayName": "Vascuvital",
+      "type": "application/agent-card+json",
+      "url": "https://vascuvitalsalud.com/",
+      "description": "Clínica vascular en Lima, Perú. Especialistas en cirugía vascular, tratamiento de várices, problemas arteriales y pie diabético. Ofrece información sobre tratamientos (escleroterapia, láser transdérmico, cirugía láser endoluminal, flebectomía, ecodoppler venoso y arterial) y agendamiento de citas por WhatsApp.",
+      "capabilities": [
+        "varices-treatment",
+        "diabetic-foot-care",
+        "arterial-disease-treatment",
+        "doppler-ultrasound",
+        "appointment-booking"
+      ],
+      "representativeQueries": [
+        "¿dónde puedo tratar mis várices en Lima?",
+        "especialista en pie diabético en Pueblo Libre",
+        "agendar cita con cirujano vascular en Miraflores",
+        "tratamiento láser para várices en Perú",
+        "ecodoppler venoso y arterial de ambas piernas"
+      ]
+    }
+  ]
+}
