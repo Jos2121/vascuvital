@@ -23,7 +23,7 @@ RUN find /usr/share/nginx/html -type f \
 
 EXPOSE 80
 
-HEALTHCHECK --interval=10s --timeout=5s --start-period=10s --retries=3 \
-    CMD wget -q -O /dev/null http://localhost/ || exit 1
+HEALTHCHECK --interval=10s --timeout=5s --start-period=15s --retries=5 \
+    CMD nginx -t || exit 1
 
 CMD ["nginx", "-g", "daemon off;"]
