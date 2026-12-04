@@ -8,8 +8,9 @@ FROM nginx:1.27-alpine
 # Limpia la config por defecto de nginx
 RUN rm /etc/nginx/conf.d/default.conf
 
-# Copia nuestra config de nginx
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+# Copia nuestra config de nginx como config PRINCIPAL
+# (es una config completa con events/http blocks, no solo un server block)
+COPY nginx.conf /etc/nginx/nginx.conf
 
 # Copia los estáticos al document root
 COPY index.html robots.txt favicon.ico /usr/share/nginx/html/
