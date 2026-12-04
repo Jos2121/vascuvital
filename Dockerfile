@@ -12,6 +12,7 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 # Copia los estáticos al document root
 COPY index.html robots.txt favicon.ico /usr/share/nginx/html/
+COPY script.js /usr/share/nginx/html/
 COPY assets/ /usr/share/nginx/html/assets/
 COPY *.jpg /usr/share/nginx/html/
 COPY logo-dark.svg logo-light.svg /usr/share/nginx/html/
