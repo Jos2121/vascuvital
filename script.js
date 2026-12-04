@@ -41,7 +41,7 @@
     /* Menu movil */
     ".vas-mobile-menu{display:none}",
     ".vas-mobile-menu.vas-open{display:flex}",
-    "@media (prefers-reduced-motion:reduce){.vas-marquee{animation-duration:120s}.vas-reveal{opacity:1;transform:none}.vas-reveal.vas-in{animation:none}.vas-pulse,.vas-shimmer{animation:none}.vas-cta-pulse{animation:vasGlow 3s ease-in-out infinite}}"
+    "@media (prefers-reduced-motion:reduce){.vas-reveal{opacity:1;transform:none}.vas-reveal.vas-in{animation:none}.vas-pulse,.vas-shimmer,.vas-cta-pulse{animation:none}.vas-cta-pulse{animation:vasGlow 3s ease-in-out infinite}}"
   ].join("");
   document.head.appendChild(style);
 
@@ -73,24 +73,14 @@
     /* Duplicar contenido para loop seamless */
     track.innerHTML = track.innerHTML + track.innerHTML;
 
-    /* Calcular duracion adaptativa: velocidad basada en el ancho visible
-       En movil los slides se ven mas grandes, necesitamos que se mueva
-       mas rapido para que se note el movimiento (no lento/arrastrado). */
+    /* Calcular duracion segun dispositivo.
+       En movil se ve 1 slide a la vez => necesita ser rapido (no lento).
+       Usamos duraciones fijas por dispositivo, simples y predecibles. */
     function calcDuration() {
-      var visibleWidth = container.getBoundingClientRect().width;
       var viewport = window.innerWidth;
-      /* Tiempo que tarda en cruzar un slide completo:
-         - Movil (<640px): 3s por slide (rapido, llamativo)
-         - Tablet (<1024px): 4s por slide
-         - Desktop: 5s por slide (tranquilo) */
-      var secPerSlide = viewport < 640 ? 3 : (viewport < 1024 ? 4 : 5);
-      var slideWidth = track.children[0] ? track.children[0].getBoundingClientRect().width : visibleWidth;
-      /* Total de slides originales (sin duplicar) */
-      var totalSlides = track.children.length / 2;
-      /* Duracion = tiempo por slide * total slides originales */
-      var dur = Math.round(secPerSlide * totalSlides);
-      /* Topes: minimo 10s, maximo 50s */
-      return Math.max(10, Math.min(dur, 50));
+      if (viewport < 640) return 18;   /* movil: 18s (rapido, energetico) */
+      if (viewport < 1024) return 30;  /* tablet: 30s */
+      return 45;                        /* desktop: 45s (calmo) */
     }
     var duration = calcDuration();
     track.style.animation = "vasMarquee " + duration + "s linear infinite";
